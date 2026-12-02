@@ -1,0 +1,104 @@
+<Window x:Class="MiniBrowserPreview.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="关于"
+        Width="480" Height="540"
+        WindowStyle="ToolWindow" ResizeMode="NoResize"
+        Topmost="True" ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBackgroundBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <Border Width="44" Height="44" CornerRadius="10" Background="#32F08C">
+                <TextBlock Text="mB" Foreground="#042A18" FontSize="17" FontWeight="SemiBold"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                <TextBlock x:Name="ProductText" Foreground="{StaticResource TextBrush}"
+                           FontSize="18" FontWeight="SemiBold" />
+                <TextBlock x:Name="VersionText" Foreground="{StaticResource MutedTextBrush}"
+                           FontSize="12" Margin="0,2,0,0" />
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="72" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="作者" Foreground="{StaticResource MutedTextBrush}" FontSize="12" Margin="0,0,0,10" />
+            <TextBlock Grid.Column="1" FontSize="12" Margin="0,0,0,10">
+                <Hyperlink x:Name="AuthorLink" Foreground="#4C8DFF"
+                           RequestNavigate="Hyperlink_RequestNavigate" />
+            </TextBlock>
+
+            <TextBlock Grid.Row="1" Text="Gitee" Foreground="{StaticResource MutedTextBrush}" FontSize="12" Margin="0,0,0,10" />
+            <TextBlock Grid.Row="1" Grid.Column="1" FontSize="12" Margin="0,0,0,10">
+                <Hyperlink x:Name="GiteeLink" Foreground="#4C8DFF"
+                           RequestNavigate="Hyperlink_RequestNavigate" />
+            </TextBlock>
+
+            <TextBlock Grid.Row="2" Text="抖音" Foreground="{StaticResource MutedTextBrush}" FontSize="12" Margin="0,0,0,10" />
+            <TextBlock Grid.Row="2" Grid.Column="1" FontSize="12" Margin="0,0,0,10">
+                <Hyperlink x:Name="DouyinLink" Foreground="#4C8DFF"
+                           RequestNavigate="Hyperlink_RequestNavigate" />
+            </TextBlock>
+
+            <TextBlock Grid.Row="3" Text="项目" Foreground="{StaticResource MutedTextBrush}" FontSize="12" Margin="0,0,0,10" />
+            <TextBlock Grid.Row="3" Grid.Column="1" FontSize="12" Margin="0,0,0,10">
+                <Hyperlink x:Name="RepoLink" Foreground="#4C8DFF"
+                           RequestNavigate="Hyperlink_RequestNavigate" />
+            </TextBlock>
+
+            <TextBlock Grid.Row="4" Text="联系" Foreground="{StaticResource MutedTextBrush}" FontSize="12" Margin="0,0,0,10" />
+            <TextBlock Grid.Row="4" Grid.Column="1" FontSize="12" Margin="0,0,0,10">
+                <Hyperlink x:Name="EmailLink" Foreground="#4C8DFF"
+                           RequestNavigate="Hyperlink_RequestNavigate" />
+            </TextBlock>
+
+            <TextBlock Grid.Row="5" Text="许可证" Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
+            <TextBlock Grid.Row="5" Grid.Column="1" FontSize="12">
+                <Hyperlink x:Name="LicenseLink" Foreground="#4C8DFF"
+                           RequestNavigate="Hyperlink_RequestNavigate" />
+            </TextBlock>
+        </Grid>
+
+        <Border Grid.Row="2" Height="1" Background="{StaticResource BorderBrush}" Margin="0,18,0,0" />
+
+        <StackPanel Grid.Row="3" Margin="0,16,0,0">
+            <TextBlock Text="第三方与致谢" Foreground="{StaticResource TextBrush}" FontSize="12" FontWeight="SemiBold" />
+            <TextBlock x:Name="AcknowledgementsText" Foreground="{StaticResource MutedTextBrush}"
+                       FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <TextBlock x:Name="DisclaimerText" Foreground="{StaticResource MutedTextBrush}"
+                       FontSize="11" TextWrapping="Wrap" Margin="0,14,0,0" />
+            <TextBlock x:Name="PrivacyText" Foreground="{StaticResource MutedTextBrush}"
+                       FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0" />
+            <TextBlock x:Name="CopyrightText" Foreground="{StaticResource MutedTextBrush}"
+                       FontSize="11" TextWrapping="Wrap" Margin="0,14,0,0" />
+        </StackPanel>
+
+        <Grid Grid.Row="4" Margin="0,16,0,0">
+            <Button x:Name="CopyButton" Content="复制版本信息" HorizontalAlignment="Left"
+                    Style="{StaticResource DialogButtonStyle}" Click="CopyButton_Click" />
+            <Button Content="关闭" HorizontalAlignment="Right"
+                    Style="{StaticResource DialogButtonStyle}" Click="CloseButton_Click" />
+        </Grid>
+    </Grid>
+</Window>

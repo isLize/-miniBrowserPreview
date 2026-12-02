@@ -1,0 +1,53 @@
+<Window x:Class="MiniBrowserPreview.Views.TabPickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="选择页面" Width="440" Height="380"
+        WindowStyle="ToolWindow" ResizeMode="NoResize"
+        Topmost="True" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Background="{StaticResource WindowBackgroundBrush}">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="SearchBox" Style="{StaticResource SearchBoxStyle}"
+                     TextChanged="SearchBox_TextChanged" />
+            <Button Grid.Column="1" Content="刷新" Margin="8,0,0,0"
+                    Style="{StaticResource DialogButtonStyle}" Click="RefreshButton_Click" />
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,10,0,0">
+            <ListBox x:Name="TabList" Background="Transparent" BorderThickness="0"
+                     ItemContainerStyle="{StaticResource TabListItemStyle}"
+                     MouseDoubleClick="TabList_MouseDoubleClick"
+                     KeyDown="TabList_KeyDown"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="{Binding DisplayTitle}" Foreground="{StaticResource TextBrush}"
+                                       FontSize="13" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding Url}" Foreground="{StaticResource MutedTextBrush}"
+                                       FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <TextBlock x:Name="EmptyText" Text="没有找到可预览的页面" Foreground="{StaticResource MutedTextBrush}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="双击选择一个标签页进行预览" Foreground="{StaticResource MutedTextBrush}"
+                   FontSize="11" Margin="0,8,0,0" />
+    </Grid>
+</Window>

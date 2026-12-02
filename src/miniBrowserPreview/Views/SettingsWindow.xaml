@@ -1,0 +1,83 @@
+<Window x:Class="MiniBrowserPreview.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="设置" Width="440" Height="500"
+        WindowStyle="ToolWindow" ResizeMode="NoResize"
+        Topmost="True" ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBackgroundBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="预览窗不透明度" Foreground="{StaticResource TextBrush}" FontSize="13" />
+        <Grid Grid.Row="1" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="56" />
+            </Grid.ColumnDefinitions>
+            <Slider x:Name="OpacitySlider" Minimum="20" Maximum="100" TickFrequency="1"
+                    IsSnapToTickEnabled="True" VerticalAlignment="Center" />
+            <TextBlock x:Name="OpacityValueText" Grid.Column="1" Foreground="{StaticResource TextBrush}"
+                       FontSize="12" TextAlignment="Right" VerticalAlignment="Center" />
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="显示 / 隐藏快捷键" Foreground="{StaticResource TextBrush}"
+                   FontSize="13" Margin="0,20,0,0" />
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,8,0,0">
+            <Button x:Name="HotkeyButton" Width="170" Height="30" Style="{StaticResource DialogButtonStyle}"
+                    Click="HotkeyButton_Click" PreviewKeyDown="HotkeyButton_PreviewKeyDown"
+                    LostKeyboardFocus="HotkeyButton_LostKeyboardFocus" />
+            <TextBlock x:Name="HotkeyHint" Text="点击后按下组合键，Esc 取消"
+                       Foreground="{StaticResource MutedTextBrush}" FontSize="11"
+                       VerticalAlignment="Center" Margin="10,0,0,0" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="4" Text="左键点击开关快捷键" Foreground="{StaticResource TextBrush}"
+                   FontSize="13" Margin="0,20,0,0" />
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,8,0,0">
+            <Button x:Name="ClickHotkeyButton" Width="170" Height="30" Style="{StaticResource DialogButtonStyle}"
+                    Click="ClickHotkeyButton_Click" PreviewKeyDown="ClickHotkeyButton_PreviewKeyDown"
+                    LostKeyboardFocus="ClickHotkeyButton_LostKeyboardFocus" />
+            <TextBlock x:Name="ClickHotkeyHint" Text="用于快速开启/关闭点击转发"
+                       Foreground="{StaticResource MutedTextBrush}" FontSize="11"
+                       VerticalAlignment="Center" Margin="10,0,0,0" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="6" Margin="0,18,0,0">
+            <CheckBox x:Name="ClickForwardingCheckBox" Foreground="{StaticResource TextBrush}"
+                      FontSize="13" Content="允许在预览中点击（左键单击 / 双击）" />
+            <TextBlock Text="仅转发左键单击和双击；输入框获得焦点后暂不支持键盘输入。"
+                       Foreground="{StaticResource MutedTextBrush}" FontSize="11"
+                       TextWrapping="Wrap" Margin="22,4,0,0" />
+        </StackPanel>
+
+        <TextBlock x:Name="ErrorText" Grid.Row="7" Foreground="#FF7B7B" FontSize="11"
+                   TextWrapping="Wrap" Visibility="Collapsed" Margin="0,10,0,0" />
+
+        <TextBlock Grid.Row="8" Text="不透明度会作用于整个悬浮窗；快捷键分别用于显示/隐藏预览和开关点击转发。"
+                   Foreground="{StaticResource MutedTextBrush}" FontSize="11" TextWrapping="Wrap"
+                   VerticalAlignment="Bottom" Margin="0,10,0,0" />
+
+        <Grid Grid.Row="9" Margin="0,16,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="恢复默认" Style="{StaticResource DialogButtonStyle}"
+                        Click="ResetButton_Click" Margin="0,0,8,0" />
+                <Button Content="取消" Style="{StaticResource DialogButtonStyle}"
+                        Click="CancelButton_Click" Margin="0,0,8,0" />
+                <Button Content="保存" Style="{StaticResource DialogButtonStyle}" Click="SaveButton_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
